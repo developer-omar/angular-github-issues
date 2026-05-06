@@ -1,0 +1,42 @@
+<h1>Github Issues</h1>
+<dir class="my-5 border-b-2 border-blue-600"></dir>
+
+<section class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+  <div class="flex flex-col col-span-3">
+    <!-- Botones para controlar el estado (State) -->
+    <div class="flex gap-2">
+      <button class="btn active">All</button>
+      <button class="btn">Open</button>
+      <button class="btn">Closed</button>
+    </div>
+  </div>
+
+  <!-- Listado -->
+  <div class="mt-4 flex flex-col col-span-2">
+    @for (issue of issuesQuery.data(); track issue.id) {
+      <issue-item [issue]="issue" />
+    } @empty {
+      @if (issuesQuery.isLoading()) {
+        <p>Cargando issues...</p>
+      } @else {
+        <p>No hay issues que mostrar</p>
+      }
+    }
+
+    <!-- TODO: Spinner -->
+
+    <!-- TODO: Si no hay issues por el filtro -->
+  </div>
+
+  <!-- Labels -->
+  <div>
+    @if (labelsQuery.isLoading()) {
+      <p>Estamos cargando...</p>
+    } @else {
+      <issues-labels-selector [labels]="labelsQuery.data() ?? []" />
+    }
+    <!-- TODO: Spinner -->
+
+    <!-- TODO: Label Selector -->
+  </div>
+</section>

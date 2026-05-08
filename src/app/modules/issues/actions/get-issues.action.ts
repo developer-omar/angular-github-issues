@@ -26,7 +26,7 @@ export const getIssues = async (
     });
     if (!resp.ok) throw "Can't load issues";
     const issues: GithubIssue[] = await resp.json();
-    console.log({ issues });
+    // console.log({ issues });
 
     return issues;
   } catch (error) {
